@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18"><title>Thành Trung+</title>
+<style>
+:root{color-scheme:dark;--bg:#060914;--panel:rgba(15,23,42,.78);--muted:#a7b4cc;--blue:#5b9dff;--line:rgba(164,190,255,.16)}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--bg)}
+body{min-height:100vh;margin:0;color:#f7f9ff;font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% 8%,rgba(35,102,210,.28),transparent 34%),radial-gradient(ellipse at 88% 18%,rgba(112,57,210,.20),transparent 32%),radial-gradient(ellipse at 55% 100%,rgba(14,165,190,.12),transparent 38%),linear-gradient(145deg,#070b18 0%,#0a1022 48%,#080b17 100%);background-attachment:fixed;position:relative;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.22;background-image:linear-gradient(rgba(160,190,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(160,190,255,.055) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
+header{position:sticky;top:0;z-index:5;background:rgba(5,9,21,.76);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:15px clamp(16px,4vw,54px);display:flex;align-items:center;justify-content:space-between;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.logo{font-size:23px;font-weight:950;letter-spacing:-1.2px;text-shadow:0 0 26px rgba(75,145,255,.22)}.logo span{color:#68adff}
+button{border:1px solid rgba(150,195,255,.24);border-radius:12px;background:linear-gradient(135deg,#398cff,#655bfa);color:white;font-weight:750;padding:11px 17px;cursor:pointer;box-shadow:0 8px 24px rgba(48,113,255,.2);transition:transform .18s,filter .18s,box-shadow .18s}
+button:hover{filter:brightness(1.1);transform:translateY(-1px);box-shadow:0 11px 28px rgba(48,113,255,.3)}button:active{transform:translateY(0)}button:disabled{opacity:.55;cursor:wait;transform:none}
+button.secondary{background:rgba(48,64,94,.72);box-shadow:none}button.danger{background:linear-gradient(135deg,#a83254,#702b52);box-shadow:none}
+main{max-width:1180px;margin:auto;padding:34px clamp(16px,4vw,54px) 76px}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(30px,5vw,54px) clamp(22px,4vw,42px);border-radius:26px;background:linear-gradient(115deg,rgba(20,55,105,.88),rgba(23,31,69,.88) 55%,rgba(67,39,112,.78));border:1px solid rgba(160,195,255,.23);margin-bottom:28px;box-shadow:0 24px 70px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.09)}
+.hero:after{content:"";position:absolute;z-index:-1;width:300px;height:300px;right:-70px;top:-145px;border-radius:50%;background:rgba(89,164,255,.22);filter:blur(8px);box-shadow:0 0 90px 45px rgba(102,90,255,.14)}
+.eyebrow{color:#a9d0ff;font-size:11px;letter-spacing:2.6px;font-weight:850}.hero h1{font-size:clamp(32px,6vw,58px);line-height:1.08;letter-spacing:-1.8px;margin:12px 0 13px;text-shadow:0 5px 28px rgba(0,0,0,.25)}.muted{color:var(--muted)}
+.panel{background:linear-gradient(145deg,rgba(19,29,51,.86),rgba(12,19,36,.82));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:19px;padding:22px;margin:18px 0;box-shadow:0 18px 48px rgba(0,0,0,.20),inset 0 1px rgba(255,255,255,.035)}
+input{width:100%;padding:14px 15px;border-radius:12px;border:1px solid rgba(143,173,220,.25);background:rgba(5,11,24,.72);color:white;margin:8px 0 15px;outline:none;transition:border-color .2s,box-shadow .2s}input:focus{border-color:#65a5ff;box-shadow:0 0 0 3px rgba(74,144,255,.14)}input::placeholder{color:#71819e}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:17px}
+.card{background:linear-gradient(150deg,rgba(23,35,60,.95),rgba(12,20,38,.94));border-radius:17px;overflow:hidden;border:1px solid var(--line);box-shadow:0 14px 35px rgba(0,0,0,.2);transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-3px);border-color:rgba(106,165,255,.42)}
+.thumb{height:145px;background:radial-gradient(circle at 50% 35%,rgba(78,151,255,.32),transparent 42%),linear-gradient(135deg,#142d52,#20234b 60%,#17213c);display:grid;place-items:center;font-size:38px;color:#c7e1ff;text-shadow:0 0 25px rgba(82,159,255,.7)}
+.cardbody{padding:15px}.card h3{font-size:15px;margin:0 0 8px;overflow-wrap:anywhere}.card small{color:var(--muted)}
+video{width:100%;max-height:70vh;background:#000;border-radius:13px;margin-top:12px;box-shadow:0 10px 34px rgba(0,0,0,.35)}
+.hidden{display:none!important}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row input{flex:1;min-width:180px}
+.progress{height:8px;background:rgba(130,155,195,.18);border-radius:10px;overflow:hidden;margin:12px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,#48a2ff,#8c73ff);box-shadow:0 0 14px rgba(89,155,255,.6)}
+footer{text-align:center;color:#7788a7;padding:30px;font-size:12px;letter-spacing:1px}
+@media(max-width:600px){.hero{padding:27px 21px;border-radius:21px}.panel{padding:16px}.logo{font-size:21px}main{padding-top:23px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header><div class="logo">THÀNH TRUNG<span>+</span></div><button id="logout" class="secondary hidden">Đăng xuất</button></header>
+<main>
+<section class="hero"><div class="eyebrow">YOUR PRIVATE STREAMING SPACE</div><h1>Thư viện của riêng bạn.</h1><div class="muted">Lưu giữ video, mở lại bất cứ lúc nào.</div></section>
+<section id="login" class="panel"><h2>Mở thư viện</h2><p class="muted">Nhập mật khẩu chung để tiếp tục.</p><form id="loginForm"><input id="password" type="password" placeholder="Mật khẩu" required autocomplete="current-password"><button>Mở Thành Trung+</button></form><p id="loginMsg" class="muted"></p></section>
+<section id="app" class="hidden">
+<div class="panel"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0">Thư viện video</h2><div class="muted">Tối đa 2GB cho mỗi video</div></div><button id="showUpload">＋ Thêm video</button></div>
+<div id="uploadBox" class="hidden"><form id="uploadForm"><label class="muted">Tên video (không bắt buộc)</label><input name="title" maxlength="120" placeholder="Ví dụ: Kỷ niệm mùa hè"><label class="muted">Chọn video</label><input name="video" type="file" accept="video/*" required><button id="uploadBtn">Tải video lên</button></form><div id="uploadStatus" class="muted"></div><div class="progress"><div id="bar" class="bar"></div></div></div></div>
+<div id="playerBox" class="panel hidden"><div class="row" style="justify-content:space-between"><h2 id="playerTitle">Đang phát</h2><button id="closePlayer" class="secondary">Đóng</button></div><video id="player" controls playsinline preload="metadata"></video></div>
+<div id="videos" class="grid"></div><p id="empty" class="muted">Chưa có video nào. Hãy thêm video đầu tiên.</p>
+</section></main><footer>THÀNH TRUNG+ · PRIVATE VIDEO LIBRARY</footer>
+<script>
+const $=s=>document.querySelector(s);let current=[];
+async function api(url,opts={}){const r=await fetch(url,{...opts,headers:{...(opts.headers||{})}});let d={};try{d=await r.json()}catch{}if(!r.ok)throw Error(d.error||"Có lỗi xảy ra");return d}
+function unlock(){ $("#login").classList.add("hidden");$("#app").classList.remove("hidden");$("#logout").classList.remove("hidden");load();}
+async function load(){try{current=await api("/api/videos");$("#videos").innerHTML="";$("#empty").classList.toggle("hidden",current.length>0);current.forEach(v=>{let el=document.createElement("article");el.className="card";let thumb=document.createElement("div");thumb.className="thumb";thumb.textContent="▶";let body=document.createElement("div");body.className="cardbody";let h=document.createElement("h3");h.textContent=v.title;let sm=document.createElement("small");sm.textContent=(v.size/1024/1024).toFixed(1)+" MB";let row=document.createElement("div");row.className="row";row.style.marginTop="12px";let play=document.createElement("button");play.textContent="Xem";play.onclick=()=>openVideo(v);let del=document.createElement("button");del.textContent="Xóa";del.className="danger";del.onclick=()=>removeVideo(v.id);row.append(play,del);body.append(h,sm,row);el.append(thumb,body);$("#videos").append(el);});}catch(e){if(e.message.includes("unlock"))logout();}}
+function openVideo(v){$("#playerBox").classList.remove("hidden");$("#playerTitle").textContent=v.title;$("#player").src="/api/stream/"+encodeURIComponent(v.id);$("#playerBox").scrollIntoView({behavior:"smooth"});}
+function logout(){fetch("/api/logout",{method:"POST"}).finally(()=>{ $("#app").classList.add("hidden");$("#login").classList.remove("hidden");$("#logout").classList.add("hidden");$("#player").pause();$("#player").removeAttribute("src");});}
+$("#loginForm").onsubmit=async e=>{e.preventDefault();$("#loginMsg").textContent="Đang kiểm tra…";try{await api("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:$("#password").value})});$("#password").value="";unlock();}catch(err){$("#loginMsg").textContent=err.message;}};
+$("#logout").onclick=logout;$("#showUpload").onclick=()=>$("#uploadBox").classList.toggle("hidden");
+$("#closePlayer").onclick=()=>{$("#player").pause();$("#player").removeAttribute("src");$("#playerBox").classList.add("hidden");};
+$("#uploadForm").onsubmit=e=>{e.preventDefault();const f=$("#uploadForm").elements.video.files[0];if(!f)return;if(f.size>2*1024*1024*1024){$("#uploadStatus").textContent="Video vượt quá 2GB.";return;}const data=new FormData(e.target);$("#uploadBtn").disabled=true;$("#uploadStatus").textContent="Đang tải lên… không đóng trang.";const x=new XMLHttpRequest();x.open("POST","/api/upload");x.upload.onprogress=e=>{if(e.lengthComputable){let p=Math.round(e.loaded/e.total*100);$("#bar").style.width=p+"%";$("#uploadStatus").textContent="Đang tải lên: "+p+"%";}};x.onload=()=>{try{let d=JSON.parse(x.responseText);if(x.status>=200&&x.status<300){$("#uploadStatus").textContent="Tải video thành công!";e.target.reset();load();}else $("#uploadStatus").textContent=d.error||"Tải lên thất bại.";}catch{$("#uploadStatus").textContent="Có lỗi khi tải lên.";}$("#uploadBtn").disabled=false;};x.onerror=()=>{$("#uploadStatus").textContent="Mất kết nối. Hãy kiểm tra lại máy chủ.";$("#uploadBtn").disabled=false;};x.send(data);};
+async function removeVideo(id){if(!confirm("Xóa video này?"))return;try{await api("/api/videos/"+id,{method:"DELETE"});load();}catch(e){alert(e.message);}}
+api("/api/me").then(d=>{if(d.ok)unlock();}).catch(()=>{});
+</script></body></html>

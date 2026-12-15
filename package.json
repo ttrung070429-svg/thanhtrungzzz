@@ -1,0 +1,14 @@
+{
+  "name": "thanh-trung-plus",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Private video library for Render",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "cookie-session": "^2.1.0",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "multer": "^2.0.0"
+  }
+}
